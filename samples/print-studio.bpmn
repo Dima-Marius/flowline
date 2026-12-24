@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" id="PrintStudio" targetNamespace="urn:flowline:workflows">
+  <process id="PrintOrder" isExecutable="false">
+    <laneSet id="roles">
+      <lane id="shop" name="Print shop"><flowNodeRef>start</flowNodeRef><flowNodeRef>proof</flowNodeRef><flowNodeRef>print</flowNodeRef><flowNodeRef>end</flowNodeRef></lane>
+      <lane id="client" name="Artist"><flowNodeRef>review</flowNodeRef></lane>
+    </laneSet>
+    <startEvent id="start" name="Receive artwork"/>
+    <manualTask id="proof" name="Prepare proof"/>
+    <exclusiveGateway id="review" name="Accept proof"/>
+    <task id="print" name="Print posters"/>
+    <endEvent id="end" name="Ship posters"/>
+    <sequenceFlow id="a" sourceRef="start" targetRef="proof"/>
+    <sequenceFlow id="b" sourceRef="proof" targetRef="review"/>
+    <sequenceFlow id="c" sourceRef="review" name="approved" targetRef="print"/>
+    <sequenceFlow id="d" sourceRef="review" name="revise" targetRef="proof"/>
+    <sequenceFlow id="e" sourceRef="print" targetRef="end"/>
+  </process>
+</definitions>

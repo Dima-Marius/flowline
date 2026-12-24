@@ -1,0 +1,23 @@
+{
+  "name": "flowline-studio",
+  "private": true,
+  "version": "0.7.0",
+  "description": "An offline AI analyst for evidence-linked flows and what-if scenarios.",
+  "scripts": {
+    "build": "tsc && node scripts/build.cjs",
+    "mcp": "node scripts/mcp.cjs",
+    "start": "npm run build && node scripts/serve.cjs",
+    "test": "npm run build && node --test tests/*.test.cjs",
+    "test:ui": "npm run build && node tests/browser.cjs && node tests/decision-browser.cjs && node tests/analyst-browser.cjs && node tests/editor-browser.cjs && node tests/workflows-browser.cjs && node tests/video-browser.cjs && node tests/text-browser.cjs",
+    "evaluate": "npm run build && node scripts/evaluate.cjs"
+  },
+  "dependencies": {
+    "react": "18.2.0",
+    "react-dom": "18.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "18.0.25",
+    "@types/react-dom": "18.0.9",
+    "typescript": "4.8.4"
+  }
+}

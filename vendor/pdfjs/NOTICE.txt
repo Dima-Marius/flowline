@@ -1,0 +1,4 @@
+Mozilla PDF.js 5.6.205
+https://github.com/mozilla/pdf.js
+The two minified modules are unmodified builds from pdfjs-dist. The build script
+compresses them for transport. See LICENSE for the Apache 2.0 terms.
